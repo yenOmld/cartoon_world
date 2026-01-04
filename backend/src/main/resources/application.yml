@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: cartoon-world-backend
+  
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/cartoon_world?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  
+  # 国际化配置
+  messages:
+    basename: i18n/messages
+    encoding: UTF-8
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# 文件存储路径
+file:
+  upload:
+    path: D:/cartoon-world/uploads
+    image-path: ${file.upload.path}/images
+    video-path: ${file.upload.path}/videos
+
+# JWT配置
+jwt:
+  secret: cartoon-world-secret-key-2024
+  expiration: 86400000 # 24小时（毫秒）
+
+# AI API配置
+ai:
+  provider: zhipu # zhipu, wenxin, qwen
+  zhipu:
+    api-key: 33e58e241b254022926e80d6f09d4839.mkdJGmJ9XMTMMUfX
+    api-url: https://open.bigmodel.cn/api/paas/v4/chat/completions
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.cartoonworld: DEBUG
+  file:
+    name: logs/cartoon-world.log
+
+app:
+  default-admin:
+    username: admin
+    email: admin@example.com
+    password: Admin@123
+
